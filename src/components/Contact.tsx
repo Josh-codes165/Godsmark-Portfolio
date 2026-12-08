@@ -1,15 +1,21 @@
 import { useState, type FormEvent } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLinkedin } from "@fortawesome/free-brands-svg-icons";
+import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { ArrowUpRight, Mail, Send } from "lucide-react";
 import { siInstagram, siFacebook, siYoutube, siX } from "simple-icons/icons";
+import type { SimpleIcon } from "simple-icons";
 
 import { site } from "../data/site";
 import { Heading, Section } from "./ui";
 
 const email = "yourcomputerdoctor23@gmail.com";
 
-const socials = [
+type Social =
+  | { name: string; url: string; type: "fontawesome"; icon: IconDefinition }
+  | { name: string; url: string; type: "simple"; icon: SimpleIcon };
+
+const socials: Social[] = [
   {
     name: "LinkedIn",
     url: "https://www.linkedin.com/in/godsmark-chukwudikeycd",
@@ -30,7 +36,7 @@ const socials = [
   },
   {
     name: "YouTube",
-    url: "",
+    url: "", // TODO: add channel URL
     icon: siYoutube,
     type: "simple",
   },
@@ -42,11 +48,27 @@ const socials = [
   },
 ];
 
+const fieldClass =
+  "w-full rounded-lg border border-navy/15 bg-ivory px-4 py-3 text-sm outline-none transition focus:border-gold";
+
+function SocialIcon({ social }: { social: Social }) {
+  if (social.type === "fontawesome") {
+    return <FontAwesomeIcon icon={social.icon} className="h-5 w-5" />;
+  }
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+      <path d={social.icon.path} />
+    </svg>
+  );
+}
+
 function Contact() {
   const [name, setName] = useState("");
   const [visitorEmail, setVisitorEmail] = useState("");
   const [enquiryType, setEnquiryType] = useState("");
   const [message, setMessage] = useState("");
+
+  const visibleSocials = socials.filter((s) => s.url.trim() !== "");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -65,6 +87,7 @@ function Contact() {
   return (
     <Section id="contact" dark>
       <Heading
+        dark
         eyebrow="Get in Touch"
         title="Let's create something meaningful."
       />
@@ -85,7 +108,7 @@ function Contact() {
 
             <a
               href={`mailto:${email}`}
-              className="mt-3 inline-flex items-center gap-3 text-lg font-medium text-white transition-colors hover:text-gold sm:text-xl"
+              className="mt-3 inline-flex flex-wrap items-center gap-3 break-all text-lg font-medium text-white transition-colors hover:text-gold sm:text-xl"
             >
               <Mail size={20} className="text-gold" />
               {email}
@@ -98,10 +121,9 @@ function Contact() {
               Connect on social media
             </p>
 
-            <div className="mt-5 flex flex-wrap gap-3">
-              {socials
-                .filter((social) => social.url.trim() !== "")
-                .map((social) => (
+            {visibleSocials.length > 0 ? (
+              <div className="mt-5 flex flex-wrap gap-3">
+                {visibleSocials.map((social) => (
                   <a
                     key={social.name}
                     href={social.url}
@@ -111,22 +133,11 @@ function Contact() {
                     title={social.name}
                     className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 text-white transition-all duration-300 hover:border-gold hover:bg-gold hover:text-navy"
                   >
-                    {social.type === "fontawesome" ? (
-                      <FontAwesomeIcon icon={social.icon} className="h-5 w-5" />
-                    ) : (
-                      <svg
-                        viewBox="0 0 24 24"
-                        className="h-5 w-5 fill-current"
-                        aria-hidden="true"
-                      >
-                        <path d={social.icon.path} />
-                      </svg>
-                    )}
+                    <SocialIcon social={social} />
                   </a>
                 ))}
-            </div>
-
-            {socials.every((social) => social.url.trim() === "") && (
+              </div>
+            ) : (
               <p className="mt-3 text-sm text-white/45">
                 Social profiles will be linked here.
               </p>
@@ -135,8 +146,8 @@ function Contact() {
 
           <div className="mt-12 border-t border-white/15 pt-7">
             <p className="font-display text-xl italic leading-8 text-white/85">
-              "Technology should not merely make life easier; it should make
-              possibilities greater."
+              “Technology should not merely make life easier; it should make
+              possibilities greater.”
             </p>
           </div>
         </div>
@@ -148,16 +159,13 @@ function Contact() {
           </h3>
 
           <p className="mt-2 text-sm leading-6 text-navy/60">
-            Share a little about what you have in mind, and let's start a
+            Share a little about what you have in mind, and let’s start a
             conversation.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-7 space-y-5">
             <div>
-              <label
-                htmlFor="contact-name"
-                className="mb-2 block text-sm font-medium"
-              >
+              <label htmlFor="contact-name" className="mb-2 block text-sm font-medium">
                 Your name
               </label>
               <input
@@ -165,17 +173,14 @@ function Contact() {
                 type="text"
                 required
                 value={name}
-                onChange={(event) => setName(event.target.value)}
+                onChange={(e) => setName(e.target.value)}
                 placeholder="Enter your name"
-                className="w-full rounded-lg border border-navy/15 bg-ivory px-4 py-3 text-sm outline-none transition focus:border-gold"
+                className={fieldClass}
               />
             </div>
 
             <div>
-              <label
-                htmlFor="contact-email"
-                className="mb-2 block text-sm font-medium"
-              >
+              <label htmlFor="contact-email" className="mb-2 block text-sm font-medium">
                 Email address
               </label>
               <input
@@ -183,25 +188,22 @@ function Contact() {
                 type="email"
                 required
                 value={visitorEmail}
-                onChange={(event) => setVisitorEmail(event.target.value)}
+                onChange={(e) => setVisitorEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-lg border border-navy/15 bg-ivory px-4 py-3 text-sm outline-none transition focus:border-gold"
+                className={fieldClass}
               />
             </div>
 
             <div>
-              <label
-                htmlFor="contact-enquiry"
-                className="mb-2 block text-sm font-medium"
-              >
+              <label htmlFor="contact-enquiry" className="mb-2 block text-sm font-medium">
                 What would you like to discuss?
               </label>
               <select
                 id="contact-enquiry"
                 required
                 value={enquiryType}
-                onChange={(event) => setEnquiryType(event.target.value)}
-                className="w-full rounded-lg border border-navy/15 bg-ivory px-4 py-3 text-sm outline-none transition focus:border-gold"
+                onChange={(e) => setEnquiryType(e.target.value)}
+                className={fieldClass}
               >
                 <option value="">Select an enquiry type</option>
                 {site.enquiryTypes.map((type) => (
@@ -213,10 +215,7 @@ function Contact() {
             </div>
 
             <div>
-              <label
-                htmlFor="contact-message"
-                className="mb-2 block text-sm font-medium"
-              >
+              <label htmlFor="contact-message" className="mb-2 block text-sm font-medium">
                 Your message
               </label>
               <textarea
@@ -224,9 +223,9 @@ function Contact() {
                 required
                 rows={5}
                 value={message}
-                onChange={(event) => setMessage(event.target.value)}
+                onChange={(e) => setMessage(e.target.value)}
                 placeholder="Tell me a little about your enquiry..."
-                className="w-full resize-y rounded-lg border border-navy/15 bg-ivory px-4 py-3 text-sm outline-none transition focus:border-gold"
+                className={`${fieldClass} resize-y`}
               />
             </div>
 
