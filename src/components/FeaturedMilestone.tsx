@@ -1,5 +1,6 @@
 import { site } from "../data/site";
 import { Reveal, Section } from "./ui";
+import { ArrowRight } from "lucide-react";
 
 function FeaturedMilestone() {
   const milestone = site.featuredMilestone;
@@ -33,7 +34,7 @@ function FeaturedMilestone() {
               href="#about"
               className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-navy transition hover:text-gold"
             >
-              Explore my professional journey <span>→</span>
+              Explore my professional journey <ArrowRight size={20} />
             </a>
           </div>
         </Reveal>

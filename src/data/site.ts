@@ -209,7 +209,7 @@ export const site = {
 
       title: "A book shared with the next generation.",
 
-      text: "At the 3rd Africa Tech Exposure Summit in Lagos, Unchained Africa was featured among the books shared with graduating student participants. The moment connected the book's message about Africa's technological future with a new generation preparing for an AI-enabled world.",
+      text: "At the 3rd Africa Tech Exposure Summit in Lagos, Unchained Africa was featured among the books shared for all the student participants. The moment connected the book's message about Africa's technological future with a new generation preparing for an AI-enabled world.",
     },
 
     cover: "/images/unchained-africa-cover.jpg",

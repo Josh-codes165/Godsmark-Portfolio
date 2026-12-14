@@ -2,6 +2,7 @@
 import book from "../../public/images/unchained1.jpeg";
 import { site } from "../data/site";
 import { Button, Heading, Photo, Reveal, Section } from "./ui";
+import { ArrowRight } from "lucide-react";
 
 function Book() {
   const b = site.book;
@@ -71,9 +72,9 @@ function Book() {
                 href="https://selar.com/h133772722"
                 target="_blank"
                 rel="noreferrer"
-                className="text-sm font-semibold text-navy hover:text-gold"
+                className="text-sm font-semibold text-navy hover:text-gold flex items-center gap-2"
               >
-                GET THE BOOK →
+                GET THE BOOK <ArrowRight size={12}/>
               </a>
             )}
           </div>

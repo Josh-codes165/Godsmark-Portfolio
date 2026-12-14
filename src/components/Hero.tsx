@@ -3,6 +3,7 @@ import { Button, Reveal } from "../components/ui";
 import { site } from "../data/site";
 import Image1 from "../../public/images/gmark1.jpeg";
 import { Photo } from "./ui";
+import { ArrowRight } from "lucide-react";
 
 function Hero() {
   return (
@@ -44,7 +45,7 @@ function Hero() {
               href="#about"
               className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-white/75 transition-colors hover:text-[#c9a24b]"
             >
-              Discover My Story <span aria-hidden="true">→</span>
+              Discover My Story <ArrowRight size={20} />
             </a>
           </div>
         </Reveal>

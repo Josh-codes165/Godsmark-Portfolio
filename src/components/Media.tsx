@@ -11,6 +11,14 @@ const gallery = [
     className: "lg:col-span-2 lg:row-span-2",
   },
   {
+    image: "/images/mamaNike.jpeg",
+    title: "Unchained Africa At Nike Art Gallery",
+    category: "Great Milestone",
+    description:
+      "Presenting Unchained Africa to Mama Nike after being adopted by Nike Art Gallery.",
+    className: "",
+  },
+  {
     image: "/images/withanother.jpeg",
     title: "AI & Future of Work",
     category: "Industry Engagements",

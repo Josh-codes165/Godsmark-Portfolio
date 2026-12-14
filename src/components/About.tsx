@@ -1,6 +1,7 @@
-import Image from "../../public/images/gmark.jpeg"
+import Image from "../../public/images/gmark.jpeg";
 import { site } from "../data/site";
 import { Heading, Photo, Reveal, Section } from "./ui";
+import Godsmark from "../../public/images/g1.jpeg";
 
 function About() {
   return (
@@ -69,49 +70,68 @@ function About() {
       {/* VarsityMentor story */}
 
       <div className="mt-20 overflow-hidden rounded-2xl bg-navy p-8 text-ivory md:p-12">
-        <div className="grid gap-10 md:grid-cols-[1fr_1.2fr]">
-          <Reveal>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">
-                {site.varsityMentor.eyebrow}
+        <div className="grid items-start gap-10 md:grid-cols-[1fr_0.85fr]">
+          <Reveal delay={200}>
+            <div className="md:sticky md:top-24 ">
+              <div className="overflow-hidden rounded-xl border border-white/10">
+                <img
+                  src={Godsmark}
+                  alt="Godsmark Chukwudike at the Africa Tech Exposure Summit"
+                  className="aspect-[4/5] w-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+
+              <p className="mt-4 text-sm font-medium text-ivory/80">
+                From learning to thought leadership
               </p>
 
-              <h3 className="mt-4 font-display text-3xl font-semibold leading-tight md:text-4xl">
-                {site.varsityMentor.title}
-              </h3>
-
-              <p className="mt-4 text-sm uppercase tracking-widest text-ivory/50">
-                {site.varsityMentor.period}
+              <p className="mt-1 text-xs text-ivory/45">
+                VarsityMentor · 2024–2026
               </p>
             </div>
           </Reveal>
-
-          <Reveal delay={100}>
-            <div>
-              {site.varsityMentor.paragraphs.map((paragraph) => (
-                <p
-                  key={paragraph}
-                  className="mb-4 leading-8 text-ivory/75"
-                >
-                  {paragraph}
-                </p>
-              ))}
-
-              <div className="mt-8 border-t border-gold/30 pt-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-                  Thought leadership influence
+          <div>
+            <Reveal>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">
+                  {site.varsityMentor.eyebrow}
                 </p>
 
-                <p className="mt-3 font-display text-xl font-semibold">
-                  {site.varsityMentor.mentor}
-                </p>
+                <h3 className="mt-4 font-display text-3xl font-semibold leading-tight md:text-4xl">
+                  {site.varsityMentor.title}
+                </h3>
 
-                <p className="mt-2 text-sm leading-7 text-ivory/65">
-                  {site.varsityMentor.mentorDescription}
+                <p className="mt-4 text-sm uppercase tracking-widest text-ivory/50">
+                  {site.varsityMentor.period}
                 </p>
               </div>
-            </div>
-          </Reveal>
+            </Reveal>
+
+            <Reveal delay={100}>
+              <div className="mt-8">
+                {site.varsityMentor.paragraphs.map((paragraph) => (
+                  <p key={paragraph} className="mb-4 leading-8 text-ivory/75">
+                    {paragraph}
+                  </p>
+                ))}
+
+                <div className="mt-8 border-t border-gold/30 pt-6">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+                    Thought leadership influence
+                  </p>
+
+                  <p className="mt-3 font-display text-xl font-semibold">
+                    {site.varsityMentor.mentor}
+                  </p>
+
+                  <p className="mt-2 text-sm leading-7 text-ivory/65">
+                    {site.varsityMentor.mentorDescription}
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </div>
 
@@ -142,6 +162,5 @@ function About() {
     </Section>
   );
 }
-
 
 export default About;
